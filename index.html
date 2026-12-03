@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amer Karim Cron Explainer</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:0 auto;padding:16px;background:#f6f8fb;color:#12202f}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}input,button{font-size:1.1rem;padding:8px;border-radius:8px;border:1px solid #bcc7d4;width:100%;box-sizing:border-box;font-family:monospace}.err{color:#b3261e;font-weight:700}li{font-variant-numeric:tabular-nums}</style></head><body>
+<h1>Amer Karim Cron Explainer</h1><p>Paste a 5-field cron expression. Get a plain-English meaning and the next 8 run times in your local time zone. Understands ranges, steps, lists, month and weekday names, and the day-of-month OR day-of-week rule. Offline. By Eng Amer Karim.</p>
+<div class="card"><input id="e" value="*/15 9-17 * * mon-fri"><div id="out"></div></div>
+<script src="lib.js"></script><script>
+const $=i=>document.getElementById(i);
+function run(){try{const x=$('e').value;const ex=CronX.explain(x),n=CronX.next(x,new Date(),8);$('out').innerHTML=`<h3>${ex}</h3><ol>`+n.map(d=>`<li>${d.toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</li>`).join('')+'</ol>'}catch(e){$('out').innerHTML='<p class="err">'+e.message+'</p>'}}
+$('e').oninput=run;run();
+</script></body></html>
