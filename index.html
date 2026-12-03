@@ -6,4 +6,5 @@
 const $=i=>document.getElementById(i);
 function run(){try{const x=$('e').value;const ex=CronX.explain(x),n=CronX.next(x,new Date(),8);$('out').innerHTML=`<h3>${ex}</h3><ol>`+n.map(d=>`<li>${d.toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</li>`).join('')+'</ol>'}catch(e){$('out').innerHTML='<p class="err">'+e.message+'</p>'}}
 $('e').oninput=run;run();
-</script></body></html>
+</script><p style="text-align:center;font-size:12px;margin:12px 0"><a href="https://eng-amer-karim.vercel.app" style="color:inherit">Eng Amer Karim</a></p>
+</body></html>
